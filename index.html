@@ -261,6 +261,7 @@ footer code{font:500 14px var(--mono);color:var(--foot-ink);overflow-wrap:anywhe
     <a class="brand" href="#top">Himanshu Singh</a>
     <ul>
       <li><a href="#work">AI video</a></li>
+      <li><a href="#experiments">Experiments</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#process">Process</a></li>
       <li><a href="#case-studies">Case studies</a></li>
@@ -283,6 +284,7 @@ footer code{font:500 14px var(--mono);color:var(--foot-ink);overflow-wrap:anywhe
         <p class="lede">I research the audience, write the concept, generate the video with AI, and check what worked. Three internships across social media, LinkedIn and influencer outreach.</p>
         <div class="hero-cta">
           <a class="btn primary" href="#work">Watch my AI videos <span aria-hidden="true">&rarr;</span></a>
+          <a class="link" href="#experiments">My AI experiments</a>
           <a class="link" href="#case-studies">Read my case studies</a>
         </div>
       </div>
@@ -333,6 +335,17 @@ footer code{font:500 14px var(--mono);color:var(--foot-ink);overflow-wrap:anywhe
       <p class="sec-lede">Made for an AI cricket analysis platform. Tap a video to play it. Each one has its own link you can open or share.</p>
     </div>
     <div class="videos" id="videos"></div>
+  </div>
+</section>
+
+<section class="band" id="experiments">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Made on my own time</div>
+      <h2>Self-initiated AI videos</h2>
+      <p class="sec-lede">Practice work I made outside any internship. Brand concepts here are unofficial and not commissioned by or affiliated with the brand.</p>
+    </div>
+    <div class="videos" id="experiment-videos"></div>
   </div>
 </section>
 
@@ -448,6 +461,7 @@ footer code{font:500 14px var(--mono);color:var(--foot-ink);overflow-wrap:anywhe
         <h4>Work</h4>
         <ul>
           <li><a href="#work">AI video</a></li>
+      <li><a href="#experiments">Experiments</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#case-studies">Case studies</a></li>
           <li><a href="#projects">Projects</a></li>
@@ -510,8 +524,15 @@ var VIDEOS = [
 
 var INTRO = {id:"intro", src:"videos/intro.mp4?v=20261227", poster:"videos/poster-intro.jpg?v=20261227", title:"Meet Himanshu"};
 
+var EXPERIMENTS = [
+  {id:"concept-1", src:"videos/concept-1.mp4?v=20261227", poster:"videos/poster-concept-1.jpg?v=20261227", dur:"0:15",
+   title:"Hero Destini: Dragon Adventure",
+   desc:"A father and daughter ride a scooter through a night forest, meet a dragon and ride out into the evening light.",
+   tags:["Concept ad","Unofficial","AI video"]}
+];
+
 var grid = document.getElementById("videos");
-VIDEOS.forEach(function(v){
+function addCard(grid, v){
   var card = document.createElement("article");
   card.className = "vcard";
   card.innerHTML =
@@ -525,7 +546,9 @@ VIDEOS.forEach(function(v){
     '<div class="vactions"><button class="btn primary sm" type="button" data-open="'+v.id+'">Watch</button>' +
     '<button class="btn ghost sm" type="button" data-copy="'+v.id+'">Copy link</button></div></div>';
   grid.appendChild(card);
-});
+}
+VIDEOS.forEach(function(v){ addCard(grid, v); });
+EXPERIMENTS.forEach(function(v){ addCard(document.getElementById("experiment-videos"), v); });
 
 var viewer = document.getElementById("viewer");
 var player = document.getElementById("v-player");
@@ -533,7 +556,7 @@ var vTitle = document.getElementById("v-title");
 var vUrl = document.getElementById("v-url");
 
 function baseUrl(){ return location.href.split("#")[0]; }
-function find(id){ if (id===INTRO.id) return INTRO; for (var i=0;i<VIDEOS.length;i++){ if (VIDEOS[i].id===id) return VIDEOS[i]; } return null; }
+function find(id){ if (id===INTRO.id) return INTRO; for (var j=0;j<EXPERIMENTS.length;j++){ if (EXPERIMENTS[j].id===id) return EXPERIMENTS[j]; } for (var i=0;i<VIDEOS.length;i++){ if (VIDEOS[i].id===id) return VIDEOS[i]; } return null; }
 
 function openVideo(id){
   var v = find(id); if (!v) return;
