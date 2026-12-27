@@ -283,18 +283,18 @@ footer code{font:500 14px var(--mono);color:var(--foot-ink);overflow-wrap:anywhe
         <p class="lede">I research the audience, write the concept, generate the video with AI, and check what worked. Three internships across social media, LinkedIn and influencer outreach.</p>
         <div class="hero-cta">
           <a class="btn primary" href="#work">Watch my AI videos <span aria-hidden="true">&rarr;</span></a>
-          <a class="link" href="#intro">Meet me in 10 seconds</a>
           <a class="link" href="#case-studies">Read my case studies</a>
         </div>
       </div>
       <div class="stage">
         <div class="card toolchip">
-          <small>Made with</small>
+          <small>My video tools</small>
           <div><span class="tool">Veo 3.1</span><span class="tool">Higgsfield</span><span class="tool">Canva</span></div>
         </div>
-        <button class="phone" type="button" data-open="reel-1" aria-label="Play the reel Cricket tech for everyone">
-          <img src="videos/poster-1.jpg?v=20261208" alt="Still frame from a QloSport reel">
+        <button class="phone" type="button" data-open="intro" aria-label="Play Himanshu's 10-second introduction">
+          <img src="videos/poster-intro.jpg?v=20261227" alt="Himanshu Singh introducing himself">
           <span class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></span></span>
+          <span style="position:absolute;top:24px;left:24px;background:rgba(11,16,32,.75);color:#fff;font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px">Meet me &middot; 0:10</span>
         </button>
         <div class="card profile">
           <div class="p-id">
@@ -324,16 +324,6 @@ footer code{font:500 14px var(--mono);color:var(--foot-ink);overflow-wrap:anywhe
     <div class="stat"><b>3</b><span>platforms managed: Instagram, LinkedIn, Twitter</span></div>
   </div>
 </div>
-
-<section class="band" id="intro">
-  <div class="wrap" style="text-align:center">
-    <div class="eyebrow">Introduction</div>
-    <h2>Meet Himanshu</h2>
-    <video controls playsinline preload="metadata" poster="videos/poster-intro.jpg?v=20261227" aria-label="Himanshu Singh introduces himself" style="display:block;width:100%;max-width:320px;aspect-ratio:9/16;margin:28px auto 0;border-radius:24px;background:#000">
-      <source src="videos/intro.mp4?v=20261227" type="video/mp4">
-    </video>
-  </div>
-</section>
 
 <section class="band alt" id="work">
   <div class="wrap">
@@ -518,6 +508,8 @@ var VIDEOS = [
    tags:["Bumper","Brand","Mascot"]}
 ];
 
+var INTRO = {id:"intro", src:"videos/intro.mp4?v=20261227", poster:"videos/poster-intro.jpg?v=20261227", title:"Meet Himanshu"};
+
 var grid = document.getElementById("videos");
 VIDEOS.forEach(function(v){
   var card = document.createElement("article");
@@ -541,7 +533,7 @@ var vTitle = document.getElementById("v-title");
 var vUrl = document.getElementById("v-url");
 
 function baseUrl(){ return location.href.split("#")[0]; }
-function find(id){ for (var i=0;i<VIDEOS.length;i++){ if (VIDEOS[i].id===id) return VIDEOS[i]; } return null; }
+function find(id){ if (id===INTRO.id) return INTRO; for (var i=0;i<VIDEOS.length;i++){ if (VIDEOS[i].id===id) return VIDEOS[i]; } return null; }
 
 function openVideo(id){
   var v = find(id); if (!v) return;
